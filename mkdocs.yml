@@ -1,0 +1,225 @@
+site_name: Robot Framework User Guide
+site_description: Comprehensive documentation for Robot Framework - a generic automation framework
+site_author: Robot Framework Foundation
+site_url: https://robotframework.org/robotframework/latest/
+repo_url: https://github.com/robotframework/robotframework
+repo_name: robotframework/robotframework
+edit_uri: edit/master/doc/userguide-mkdocs/docs/
+
+copyright: Copyright &copy; Robot Framework Foundation
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo-white.png
+  favicon: assets/logo.png
+
+  palette:
+    # Auto mode
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.integrate
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+    - content.code.annotate
+    - content.action.edit
+
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - assets/highlight-light.css
+  - assets/highlight-dark.css
+  - assets/extra.css
+
+extra_javascript:
+  # Legacy URL fragment redirect handler for backward compatibility
+  # Handles #AnchorName redirects from the old single-page User Guide
+  - assets/js/legacy-redirects.js
+
+extra:
+  version:
+    provider: mike
+    default: latest
+    alias: true
+
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/robotframework/robotframework
+    - icon: fontawesome/brands/slack
+      link: https://robotframework.slack.com
+    - icon: fontawesome/brands/discourse
+      link: https://forum.robotframework.org
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/company/robot-framework-foundation
+
+  analytics:
+    provider: google
+    property: G-XXXXXXXXXX
+
+  generator: false
+
+plugins:
+  - search:
+      separator: '[\s\-\._]+'
+      lang:
+        - en
+  - section-index
+  - mike:
+      alias_type: symlink
+      redirect_template: null
+      deploy_prefix: ''
+      canonical_version: latest
+      version_selector: true
+      css_dir: css
+      javascript_dir: js
+  # Redirects temporarily simplified for benchmarking
+  - redirects:
+      redirect_maps:
+        'RobotFrameworkUserGuide.md': 'index.md'
+  - minify:
+      minify_html: true
+      minify_js: true
+      minify_css: true
+      htmlmin_opts:
+        remove_comments: true
+      cache_safe: true
+
+markdown_extensions:
+  # Python Markdown
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: Link to this section
+      toc_depth: 3
+
+  # PyMdown Extensions
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      default_lang: python
+      linenums: true
+      anchor_linenums: true
+      line_anchors: example
+      line_spans: line
+      auto_title: false
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      repo_url_shorthand: true
+      user: robotframework
+      repo: robotframework
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      check_paths: false
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+nav:
+  - Manual: index.md
+
+  - Install:
+    - getting-started/index.md
+    - Introduction: getting-started/introduction.md
+    - Copyright and License: getting-started/copyright-and-license.md
+    - Demonstration: getting-started/demonstration.md
+
+  - Syntax:
+    - creating-test-data/index.md
+    - Test Data Syntax: creating-test-data/test-data-syntax.md
+    - Creating Test Cases: creating-test-data/creating-test-cases.md
+    - Creating Tasks: creating-test-data/creating-tasks.md
+    - Creating Test Suites: creating-test-data/creating-test-suites.md
+    - Using Test Libraries: creating-test-data/using-test-libraries.md
+    - Variables: creating-test-data/variables.md
+    - Creating User Keywords: creating-test-data/creating-user-keywords.md
+    - Resource files: creating-test-data/resource-files.md
+    - Variable files: creating-test-data/variable-files.md
+    - Control Structures: creating-test-data/control-structures.md
+    - Advanced Features: creating-test-data/advanced-features.md
+
+  - Execution:
+    - executing-tests/index.md
+    - Basic Usage: executing-tests/basic-usage.md
+    - Test Execution: executing-tests/test-execution.md
+    - Task Execution: executing-tests/task-execution.md
+    - Post-Processing: executing-tests/post-processing.md
+    - Configuring Execution: executing-tests/configuring-execution.md
+    - Execution Artifacts: executing-tests/execution-artifacts.md
+
+  - Extend:
+    - extending/index.md
+    - Creating Test Libraries: extending/creating-test-libraries.md
+    - Remote Library: extending/remote-library.md
+    - Listener Interface: extending/listener-interface.md
+    - Parser Interface: extending/parser-interface.md
+
+  - Libraries:
+    - supporting-tools/index.md
+    - Libdoc: supporting-tools/libdoc.md
+    - Testdoc: supporting-tools/testdoc.md
+    - Tidy: supporting-tools/tidy.md
+    - Other Tools: supporting-tools/other-tools.md
+
+  - Appendix:
+    - appendices/index.md
+    - Available Settings: appendices/available-settings.md
+    - Command Line Options: appendices/command-line-options.md
+    - Translations: appendices/translations.md
+    - Documentation Formatting: appendices/documentation-formatting.md
+    - Time Format: appendices/time-format.md
+    - Evaluating Expressions: appendices/evaluating-expressions.md
+    - Registrations: appendices/registrations.md
+
+watch:
+  - docs
+  - includes

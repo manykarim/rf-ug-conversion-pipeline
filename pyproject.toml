@@ -1,0 +1,35 @@
+[project]
+name = "rf-ug-conversion-pipeline"
+version = "0.1.0"
+description = "Standalone RST->MkDocs conversion pipeline for the Robot Framework User Guide"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Many Kasiriha" }]
+keywords = ["robotframework", "documentation", "userguide", "rst", "mkdocs"]
+
+dependencies = [
+    "mkdocs-material>=9.5.0",
+    "mike>=2.0.0",
+    "mkdocs-redirects>=1.2.0",
+    "mkdocs-section-index>=0.3.0",
+    "pymdown-extensions>=10.0",
+    "pygments>=2.17.0",
+    "mkdocs-minify-plugin>=0.7.0",
+]
+
+[project.scripts]
+rf-ug-convert = "rf_ug_convert.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# The CLI package plus the pipeline scripts, config maps, MkDocs config, and
+# theme assets it drives at runtime.
+packages = ["rf_ug_convert"]
+artifacts = ["scripts/**", "docs/**", "includes/**", "mkdocs.yml"]
+
+[tool.uv]
+package = true

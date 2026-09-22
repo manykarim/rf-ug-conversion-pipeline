@@ -20,6 +20,7 @@
     "ExecutingTestCases/TaskExecution.rst": "executing-tests/task-execution.md",
     "ExecutingTestCases/PostProcessing.rst": "executing-tests/post-processing.md",
     "ExecutingTestCases/ConfiguringExecution.rst": "executing-tests/configuring-execution.md",
+    "ExecutingTestCases/OutputFiles.rst": "executing-tests/output-files.md",
     "ExtendingRobotFramework/CreatingTestLibraries.rst": "extending/creating-test-libraries.md",
     "ExtendingRobotFramework/RemoteLibrary.rst": "extending/remote-library.md",
     "ExtendingRobotFramework/ListenerInterface.rst": "extending/listener-interface.md",
@@ -33,8 +34,10 @@
     "Appendices/Translations.rst": "appendices/translations.md",
     "Appendices/DocumentationFormatting.rst": "appendices/documentation-formatting.md",
     "Appendices/TimeFormat.rst": "appendices/time-format.md",
+    "Appendices/BooleanArguments.rst": "appendices/boolean-arguments.md",
     "Appendices/EvaluatingExpressions.rst": "appendices/evaluating-expressions.md",
     "Appendices/Registrations.rst": "appendices/registrations.md",
+    "ExecutingTestCases/ResultFiles.rst": "executing-tests/result-files.md",
     "ExtendingRobotFramework/DynamicLibraryAPI.rst": "extending/dynamic-library-api.md",
     "ExecutingTestCases/ExecutionArtifacts.rst": "executing-tests/execution-artifacts.md"
   },
@@ -460,10 +463,5 @@
     "extending": "Robot Framework\u2019s real power comes from its library interface. [Creating test libraries](creating-test-libraries.md) explains how to write Python libraries using the static, hybrid, or dynamic API \u2014 if your keyword belongs in Python code rather than a `.robot` file, this is the place to start. For reacting to execution events in real time or running libraries as separate processes, the [listener interface](listener-interface.md) and [remote library interface](remote-library.md) have you covered.",
     "supporting-tools": "A small suite of official tools ships alongside Robot Framework. [Libdoc](libdoc.md) generates structured keyword documentation from your libraries and resource files \u2014 useful for team reference and IDE integrations alike. Testdoc produces high-level HTML overviews of test suites, and Tidy keeps your data files consistently formatted. None of them are required; all of them earn their keep.",
     "appendices": "Pure reference. [Command-line options](command-line-options.md) and [available settings](available-settings.md) are the two pages you\u2019ll bookmark and return to most \u2014 every option the `robot` and `rebot` commands accept, and every setting available in data files. The remaining entries cover expression evaluation, time formats, translations, and documentation formatting for when you need the exact details."
-  },
-  "_removed_files": {
-    "Appendices/BooleanArguments.rst": "appendices/boolean-arguments.md",
-    "ExecutingTestCases/OutputFiles.rst": "executing-tests/output-files.md",
-    "ExecutingTestCases/ResultFiles.rst": "executing-tests/result-files.md"
   }
 }
